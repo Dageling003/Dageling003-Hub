@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* 暗色模式：跟随 .dark 类（仅该类自身及其后代生效） */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 全局基础 */
+html {
+  font-family: -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+}
+body {
+  @apply bg-white text-[#1f2328];
+}
+.dark body {
+  @apply bg-[#0d1117] text-[#e6edf3];
+}
+
+/* 滚动条（可选） */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded bg-gray-300 dark:bg-gray-600;
+}
